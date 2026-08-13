@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagram title</title>
+<style>
+  /* Brand tokens - edit in one place. Defaults are neutral; replace from brand-extraction. */
+  :root{
+    --ink:#111827; --muted:#6b7280; --bg:#ffffff; --surface:#f9fafb;
+    --line:#e5e7eb; --accent:#2563eb; --accent-ink:#ffffff;
+    --font-display:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --radius:6px; --stroke:1.5px;
+  }
+  /* Dark variant: add class="dark" to <html> or wrap in [data-theme="dark"] */
+  [data-theme="dark"]{
+    --ink:#e5e7eb; --muted:#9ca3af; --bg:#0b0f19; --surface:#111827;
+    --line:#1f2937; --accent:#60a5fa; --accent-ink:#0b0f19;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .diagram{max-width:100%;padding:clamp(16px,4vw,48px)}
+  svg{display:block;width:100%;height:auto}
+  .title{font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin-bottom:4px}
+  .subtitle{color:var(--muted);font-size:0.9rem;margin-bottom:24px}
+  .note{font-size:0.78rem;color:var(--muted);margin-top:12px}
+  /* Editorial primitives - adjust per diagram */
+  .node{fill:var(--surface);stroke:var(--line);stroke-width:var(--stroke)}
+  .node-accent{fill:var(--accent);stroke:var(--accent)}
+  .edge{stroke:var(--muted);stroke-width:var(--stroke);fill:none}
+  .edge-accent{stroke:var(--accent)}
+  .label{fill:var(--ink);font-family:var(--font-body);font-size:13px}
+  .label-muted{fill:var(--muted);font-size:11px}
+  .label-caps{fill:var(--muted);font-size:10px;letter-spacing:0.08em;text-transform:uppercase}
+  .label-on-accent{fill:var(--accent-ink);font-weight:600}
+  @media print{body{background:#fff}.diagram{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="diagram">
+  <div class="title">Diagram title</div>
+  <div class="subtitle">One-line caption explaining the takeaway</div>
+  <!-- Inline SVG here. viewBox + preserveAspectRatio so it scales. -->
+  <svg viewBox="0 0 1200 800" role="img" aria-label="Diagram title">
+    <!-- Nodes: <g class="node"><rect .../><text .../></g> -->
+    <!-- Edges: <path class="edge" d="..."/> with markers -->
+  </svg>
+  <div class="note">Source / footnote if needed</div>
+</div>
+</body>
+</html>
